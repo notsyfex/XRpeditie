@@ -151,7 +151,11 @@ MonoBehaviour:
   LightVolume: {fileID: 2005502305}
   LightAction: {fileID: 418690636783598070, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _transitionSpeed: 1
-  sunAndMoonMovement: {fileID: 859356414}
+  _sunAndMoonMovement: {fileID: 859356414}
+  LightSwitchInputDelay: 1
+  CurrentButtonDelay: 0
+  _isLightSwitch: 0
+  _canSwitch: 1
 --- !u!4 &228132782
 Transform:
   m_ObjectHideFlags: 0
@@ -596,7 +600,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: ca7f16a2b2872d543a7789880e01f4a0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

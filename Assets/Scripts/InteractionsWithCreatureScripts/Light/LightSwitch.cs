@@ -3,6 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using System.Collections;
 
 public class LightSwitch : MonoBehaviour
 {
@@ -14,7 +15,13 @@ public class LightSwitch : MonoBehaviour
     private float _targetWeight;
 
     [SerializeField] private float _transitionSpeed = 2f;
-    [SerializeField] SunAndMoonMovement sunAndMoonMovement;
+    [SerializeField] SunAndMoonMovement _sunAndMoonMovement;
+    public float LightSwitchInputDelay = 1f;
+    public float CurrentButtonDelay = 0f;
+    [SerializeField] bool _isLightSwitch = false;
+    [SerializeField] bool _canSwitch = true;
+    Coroutine _lightSwitchCoroutine;
+
 
     void Start()
     {
@@ -35,9 +42,17 @@ public class LightSwitch : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (LightAction.action.WasPressedThisFrame())
+        if (LightAction.action.WasPressedThisFrame() && _canSwitch)
         {
             DayToNight();
+
+            if(_lightSwitchCoroutine == null)
+            {
+                _lightSwitchCoroutine = StartCoroutine(DayNightTransition());
+            }
+
+            Debug.Log("Light Switch Pressed");
+
         }
 
         // Smooth transition
@@ -52,16 +67,26 @@ public class LightSwitch : MonoBehaviour
         _isNight = !_isNight;
 
         if (_isNight)
-        {
-            _targetWeight = 1;
-            Debug.Log("nighty night");
-            sunAndMoonMovement.AnimationsForSun();
+        {         
+                _targetWeight = 1;
+                Debug.Log("nighty night");
+                _sunAndMoonMovement.AnimationsForSun();        
         }
         else
-        {
-            sunAndMoonMovement.AnimationForMoon();
-            _targetWeight = 0;
-            Debug.Log("morning");
+        {          
+               _sunAndMoonMovement.AnimationForMoon();
+               _targetWeight = 0;
+               Debug.Log("morning");                   
         }
+    }
+
+    private IEnumerator DayNightTransition()
+    {
+        _canSwitch = false;
+
+        yield return new WaitForSeconds(_transitionSpeed);
+
+        _canSwitch = true;
+        _lightSwitchCoroutine = null;
     }
 }
