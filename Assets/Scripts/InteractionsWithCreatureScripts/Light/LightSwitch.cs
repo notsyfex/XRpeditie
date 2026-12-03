@@ -42,7 +42,8 @@ public class LightSwitch : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (LightAction.action.WasPressedThisFrame() && _canSwitch)
+        // Follows the position of the Arduino light switch: on = day, off = night
+        if (LightAction.action.IsPressed() == _isNight && _canSwitch)
         {
             DayToNight();
 
