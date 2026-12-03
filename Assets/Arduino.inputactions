@@ -1,0 +1,115 @@
+{
+    "version": 1,
+    "name": "Arduino",
+    "maps": [
+        {
+            "name": "museum",
+            "id": "a54f3f37-7837-4f10-9a17-43bb53cb1231",
+            "actions": [
+                {
+                    "name": "button1",
+                    "type": "Button",
+                    "id": "36de708b-8ada-47ed-be9f-16097d1a82b4",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "button2",
+                    "type": "Button",
+                    "id": "2b414574-b367-43b0-ab2b-040eacf6f9be",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "button3",
+                    "type": "Button",
+                    "id": "91b10654-0554-40a0-8f2c-2a834d68a4d9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "button4",
+                    "type": "Button",
+                    "id": "3b472e13-c837-411d-a181-5b5905634d09",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "lightswitch",
+                    "type": "Value",
+                    "id": "9c5d9acf-61e4-45ca-a1a8-b03f36ea652e",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "8fc16eca-fcea-47c9-91e5-44170c1bb601",
+                    "path": "<ArduinoDevice>/button1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "button1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "aa0217a9-ed59-413a-ba23-91131af3d7a6",
+                    "path": "<ArduinoDevice>/button2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "button2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5068f0aa-3738-4226-b9bc-d7342ca50082",
+                    "path": "<ArduinoDevice>/button3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "button3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8f584c6b-5992-41c0-8bd8-a03d3243fad4",
+                    "path": "<ArduinoDevice>/button4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "button4",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "67239de7-b731-498c-8dc3-2ca0eb6e8993",
+                    "path": "<ArduinoDevice>/lightSwitch1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "lightswitch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
