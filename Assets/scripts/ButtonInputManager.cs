@@ -11,7 +11,7 @@ public class ButtonInputManager : MonoBehaviour
     private InputAction YellowButtonInput;
     private InputAction GreenButtonInput;
 
-    public float ButtonInputDelay = 1f;
+    public float ButtonInputDelay = 0.5f;
     public float CurrentButtonDelay = 0f;
 
 
@@ -55,32 +55,32 @@ public class ButtonInputManager : MonoBehaviour
     {
         if (CurrentButtonDelay < 0)
         {
-          ButtonRefrence.RedButton();
             CurrentButtonDelay = ButtonInputDelay;
+            ButtonRefrence.RedButton();
         }
     }
     public void PressBlueButton()
     {
         if (CurrentButtonDelay < 0)
         {
-            ButtonRefrence.BlueButton();
             CurrentButtonDelay = ButtonInputDelay;
+            ButtonRefrence.BlueButton();
         }
     }
     public void PressYellowButton()
     {
         if (CurrentButtonDelay < 0)
         {
-            ButtonRefrence.YellowButton();
             CurrentButtonDelay = ButtonInputDelay;
+            ButtonRefrence.YellowButton();
         }
     }
     public void PressGreenButton()
     {
         if (CurrentButtonDelay < 0)
         {
-            ButtonRefrence.GreenButton();
             CurrentButtonDelay = ButtonInputDelay;
+            ButtonRefrence.GreenButton();
         }
     }
 }
