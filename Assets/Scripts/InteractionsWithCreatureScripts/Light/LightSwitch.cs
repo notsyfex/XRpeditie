@@ -48,65 +48,25 @@ public class LightSwitch : MonoBehaviour
         {
             Debug.Log("Light Switch Pressed");
             _sunIsUp = !_sunIsUp;
+
+            Debug.Log("Sun is up: " + _sunIsUp);
             if (_sunIsUp)
             {
                 _targetWeight = 0;
-                _sunAndMoonMovement.AnimationForMoon();
-                Debug.Log("morning");
             }
             else
             {
                 _targetWeight = 1;
-                _sunAndMoonMovement.AnimationsForSun();
-                Debug.Log("nighty night");
             }
         }
-        //// Follows the position of the Arduino light switch: on = day, off = night
-        //if (LightAction.action.IsPressed() == _isNight && _canSwitch)
-        //{
-        //    DayToNight();
 
-        //    if(_lightSwitchCoroutine == null)
-        //    {
-        //        _lightSwitchCoroutine = StartCoroutine(DayNightTransition());
-        //    }
+        _sunAndMoonMovement.GetComponent<Animator>().SetBool("SunIsUp", _sunIsUp);
 
-        //    Debug.Log("Light Switch Pressed");
-
-        //}
-
-        // Smooth transition
         LightVolume.weight = Mathf.MoveTowards(
             LightVolume.weight,
             _targetWeight, //look for where the darkness needs to go
             _transitionSpeed * Time.deltaTime //speed of how fast it becomes lighter or darker
         );
     }
-    void DayToNight()
-    {
-        _isNight = !_isNight;
-
-        if (_isNight)
-        {         
-                _targetWeight = 1;
-                Debug.Log("nighty night");
-                _sunAndMoonMovement.AnimationsForSun();        
-        }
-        else
-        {          
-               _sunAndMoonMovement.AnimationForMoon();
-               _targetWeight = 0;
-               Debug.Log("morning");                   
-        }
-    }
-
-    private IEnumerator DayNightTransition()
-    {
-        _canSwitch = false;
-
-        yield return new WaitForSeconds(_transitionSpeed);
-
-        _canSwitch = true;
-        _lightSwitchCoroutine = null;
-    }
+ 
 }

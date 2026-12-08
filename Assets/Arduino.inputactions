@@ -107,6 +107,17 @@
                     "action": "lightswitch",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "08e0bc93-6d3b-4d24-b3f8-3dcc3cb426e1",
+                    "path": "<Keyboard>/5",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "lightswitch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         }
