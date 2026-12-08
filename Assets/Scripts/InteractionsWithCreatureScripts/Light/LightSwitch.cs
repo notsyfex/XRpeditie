@@ -21,7 +21,9 @@ public class LightSwitch : MonoBehaviour
     [SerializeField] bool _isLightSwitch = false;
     [SerializeField] bool _canSwitch = true;
     Coroutine _lightSwitchCoroutine;
+    [SerializeField] bool _sunIsUp = true;
 
+    [SerializeField] InputAction _testAction;
 
     void Start()
     {
@@ -42,19 +44,36 @@ public class LightSwitch : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        // Follows the position of the Arduino light switch: on = day, off = night
-        if (LightAction.action.IsPressed() == _isNight && _canSwitch)
+        if (LightAction.action.WasPressedThisFrame())
         {
-            DayToNight();
-
-            if(_lightSwitchCoroutine == null)
-            {
-                _lightSwitchCoroutine = StartCoroutine(DayNightTransition());
-            }
-
             Debug.Log("Light Switch Pressed");
-
+            _sunIsUp = !_sunIsUp;
+            if (_sunIsUp)
+            {
+                _targetWeight = 0;
+                _sunAndMoonMovement.AnimationForMoon();
+                Debug.Log("morning");
+            }
+            else
+            {
+                _targetWeight = 1;
+                _sunAndMoonMovement.AnimationsForSun();
+                Debug.Log("nighty night");
+            }
         }
+        //// Follows the position of the Arduino light switch: on = day, off = night
+        //if (LightAction.action.IsPressed() == _isNight && _canSwitch)
+        //{
+        //    DayToNight();
+
+        //    if(_lightSwitchCoroutine == null)
+        //    {
+        //        _lightSwitchCoroutine = StartCoroutine(DayNightTransition());
+        //    }
+
+        //    Debug.Log("Light Switch Pressed");
+
+        //}
 
         // Smooth transition
         LightVolume.weight = Mathf.MoveTowards(

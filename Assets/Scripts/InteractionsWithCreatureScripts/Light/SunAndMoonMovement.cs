@@ -11,11 +11,11 @@ public class SunAndMoonMovement : MonoBehaviour
 
     public void AnimationsForSun()
     {
-        _animator.SetTrigger("SunDown");
+        _animator.SetBool("SunIsUp", true);
     }
     public void AnimationForMoon()
     {
-        _animator.SetTrigger("SunUp");
+        _animator.SetBool("SunIsUp", false);
     }
 }
 
