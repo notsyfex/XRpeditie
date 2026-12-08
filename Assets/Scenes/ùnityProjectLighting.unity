@@ -156,6 +156,16 @@ MonoBehaviour:
   CurrentButtonDelay: 0
   _isLightSwitch: 0
   _canSwitch: 1
+  _sunIsUp: 1
+  _testAction:
+    m_Name: Test
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: cb5472c7-8ee7-4f34-a8ab-0094a398222e
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
 --- !u!4 &228132782
 Transform:
   m_ObjectHideFlags: 0
