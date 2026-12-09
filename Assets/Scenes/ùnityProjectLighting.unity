@@ -148,24 +148,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4c01c1fe2bcdab4b88f962f8d454a84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightSwitch
-  LightVolume: {fileID: 2005502305}
-  LightAction: {fileID: -3948003589120089610, guid: ea9c330c1de325747aebb1a5911000be, type: 3}
-  _transitionSpeed: 1
+  _lightVolume: {fileID: 2005502305}
+  _lightAction: {fileID: -3948003589120089610, guid: ea9c330c1de325747aebb1a5911000be, type: 3}
   _sunAndMoonMovement: {fileID: 859356414}
-  LightSwitchInputDelay: 1
-  CurrentButtonDelay: 0
-  _isLightSwitch: 0
-  _canSwitch: 1
-  _sunIsUp: 1
-  _testAction:
-    m_Name: Test
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: cb5472c7-8ee7-4f34-a8ab-0094a398222e
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
+  _transitionSpeed: 1
 --- !u!4 &228132782
 Transform:
   m_ObjectHideFlags: 0
@@ -178,7 +164,8 @@ Transform:
   m_LocalPosition: {x: 0.14844, y: 0.31693, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2005502306}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &350619634
@@ -722,7 +709,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba2e60b5873c8694a96c7fe4686a0a4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArduinoInput
-  _portName: COM3
+  _portName: COM9
 --- !u!4 &1020756789
 Transform:
   m_ObjectHideFlags: 0
@@ -1247,12 +1234,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2005502304}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 960, y: 540, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 959.85156, y: 539.68304, z: -0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 228132782}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2073439839
 GameObject:
@@ -1489,7 +1476,6 @@ SceneRoots:
   - {fileID: 1664920512}
   - {fileID: 754214518}
   - {fileID: 1717949358}
-  - {fileID: 2005502306}
   - {fileID: 228132782}
   - {fileID: 859356413}
   - {fileID: 1020756789}
