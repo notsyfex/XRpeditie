@@ -66,6 +66,17 @@
                 },
                 {
                     "name": "",
+                    "id": "ada5e9a6-9f9d-4dff-955d-8880f44ff41a",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "button1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "aa0217a9-ed59-413a-ba23-91131af3d7a6",
                     "path": "<ArduinoDevice>/button2",
                     "interactions": "",
