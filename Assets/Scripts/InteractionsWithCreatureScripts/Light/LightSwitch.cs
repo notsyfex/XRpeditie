@@ -5,6 +5,8 @@ using UnityEngine.Serialization;
 
 public class LightSwitch : MonoBehaviour
 {
+    public static bool IsNight { get; private set; }
+
     [FormerlySerializedAs("LightVolume")]
     [SerializeField] private Volume _lightVolume;
 
@@ -84,6 +86,9 @@ public class LightSwitch : MonoBehaviour
         _hasAppliedState = true;
         _sunIsUp = sunIsUp;
         _targetWeight = _sunIsUp ? 0f : 1f;
+
+        // The animals read this to know when to sleep
+        IsNight = !_sunIsUp;
 
         if (_sunAndMoonMovement != null)
         {

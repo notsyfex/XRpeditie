@@ -88,6 +88,17 @@
                 },
                 {
                     "name": "",
+                    "id": "7cc3c6e4-5ae2-480b-8339-988ce8314ac9",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "button2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "5068f0aa-3738-4226-b9bc-d7342ca50082",
                     "path": "<ArduinoDevice>/button3",
                     "interactions": "",
@@ -99,8 +110,30 @@
                 },
                 {
                     "name": "",
+                    "id": "09d966a2-f0f4-4b0b-8f13-cad184a23362",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "button3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "8f584c6b-5992-41c0-8bd8-a03d3243fad4",
                     "path": "<ArduinoDevice>/button4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "button4",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b2917a8c-a92d-49d3-bdee-beb5e3cbbc73",
+                    "path": "<Keyboard>/4",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

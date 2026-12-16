@@ -7,7 +7,9 @@ public class AnimalWander : MonoBehaviour
         Walking,
         Waiting,
         GoingToFood,
-        Eating
+        Eating,
+        GoingToSleep,
+        Sleeping
     }
 
     [Header("Wandering")]
@@ -20,6 +22,13 @@ public class AnimalWander : MonoBehaviour
 
     [Tooltip("Random distance around a spot, so the animal does not always end on the exact same point")]
     [SerializeField] private float _randomOffset = 1f;
+
+    [Header("Day and Night")]
+    [Tooltip("On: awake at night. Off: awake during the day")]
+    [SerializeField] private bool _isNightAnimal;
+
+    [Tooltip("Where the animal goes when it is time to sleep")]
+    [SerializeField] private Transform _sleepSpot;
 
     [Header("Eating")]
     [Tooltip("The food types this animal eats. Other food is ignored")]
@@ -36,6 +45,9 @@ public class AnimalWander : MonoBehaviour
 
     [Tooltip("Name of a trigger in the Animator for eating. Leave empty if you do not use it")]
     [SerializeField] private string _eatTrigger = "Eat";
+
+    [Tooltip("Name of a bool in the Animator that is true while sleeping. Leave empty if you do not use it")]
+    [SerializeField] private string _sleepingParameter = "";
 
     private AnimalState _state = AnimalState.Waiting;
     private int _currentSpotIndex = -1;
@@ -65,6 +77,8 @@ public class AnimalWander : MonoBehaviour
 
     private void Update()
     {
+        CheckDayAndNight();
+
         switch (_state)
         {
             case AnimalState.Walking:
@@ -84,6 +98,40 @@ public class AnimalWander : MonoBehaviour
             case AnimalState.Eating:
                 Eat();
                 break;
+
+            case AnimalState.GoingToSleep:
+                GoToSleep();
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Sends the animal to bed or wakes it up when the time of day asks for it.
+    /// </summary>
+    private void CheckDayAndNight()
+    {
+        // Day animals sleep at night, night animals sleep during the day
+        bool shouldSleep = LightSwitch.IsNight != _isNightAnimal;
+        bool isResting = _state == AnimalState.GoingToSleep || _state == AnimalState.Sleeping;
+
+        // An animal that is eating finishes its food first
+        if (shouldSleep && !isResting && _state != AnimalState.Eating)
+        {
+            _targetFood = null;
+            SetState(AnimalState.GoingToSleep);
+        }
+        else if (!shouldSleep && isResting)
+        {
+            PickNewDestination();
+        }
+    }
+
+    private void GoToSleep()
+    {
+        // Without a sleep spot the animal sleeps where it is
+        if (_sleepSpot == null || MoveTo(_sleepSpot.position, _stoppingDistance))
+        {
+            SetState(AnimalState.Sleeping);
         }
     }
 
@@ -104,6 +152,12 @@ public class AnimalWander : MonoBehaviour
 
     private void Walk()
     {
+        // LookForFood can change the state in the same frame
+        if (_state != AnimalState.Walking)
+        {
+            return;
+        }
+
         if (MoveTo(_destination, _stoppingDistance))
         {
             StartWaiting();
@@ -112,6 +166,11 @@ public class AnimalWander : MonoBehaviour
 
     private void Wait()
     {
+        if (_state != AnimalState.Waiting)
+        {
+            return;
+        }
+
         _timer -= Time.deltaTime;
 
         if (_timer <= 0f)
@@ -270,8 +329,15 @@ public class AnimalWander : MonoBehaviour
 
         if (!string.IsNullOrEmpty(_walkingParameter))
         {
-            bool isWalking = newState == AnimalState.Walking || newState == AnimalState.GoingToFood;
+            bool isWalking = newState == AnimalState.Walking
+                || newState == AnimalState.GoingToFood
+                || newState == AnimalState.GoingToSleep;
             _animator.SetBool(_walkingParameter, isWalking);
+        }
+
+        if (!string.IsNullOrEmpty(_sleepingParameter))
+        {
+            _animator.SetBool(_sleepingParameter, newState == AnimalState.Sleeping);
         }
 
         if (newState == AnimalState.Eating && !string.IsNullOrEmpty(_eatTrigger))
