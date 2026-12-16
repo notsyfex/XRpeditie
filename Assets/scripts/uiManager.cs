@@ -11,6 +11,9 @@ public class uiManager : MonoBehaviour
     public GameObject YellowSubMenu;
     public GameObject GreenSubMenu;
     public GameObject QuestionMenu;
+    public GameObject QuestionOneText;
+    public GameObject QuestionTwoText;
+    public GameObject QuestionThreeText;
 
     private Image[] QuestionMenuChildren;
    
@@ -29,7 +32,7 @@ public class uiManager : MonoBehaviour
             RedMenu.SetActive(false);
         }
 
-        if (buttonUI.CurrentState == ButtonUI.UiState.BlueSubMenu)
+        if (buttonUI.CurrentState == ButtonUI.UiState.RedMenu|| buttonUI.CurrentState == ButtonUI.UiState.QuestionMenu)
         {
             BlueSubMenu.SetActive(true);
         }
@@ -38,7 +41,7 @@ public class uiManager : MonoBehaviour
             BlueSubMenu.SetActive(false);
         }
 
-        if (buttonUI.CurrentState == ButtonUI.UiState.YellowSubMenu)
+        if (buttonUI.CurrentState == ButtonUI.UiState.RedMenu || buttonUI.CurrentState == ButtonUI.UiState.QuestionMenu)
         {
             YellowSubMenu.SetActive(true);
         }
@@ -47,13 +50,39 @@ public class uiManager : MonoBehaviour
             YellowSubMenu.SetActive(false);
         }
 
-        if (buttonUI.CurrentState == ButtonUI.UiState.GreenSubMenu)
+        if (buttonUI.CurrentState == ButtonUI.UiState.RedMenu || buttonUI.CurrentState == ButtonUI.UiState.QuestionMenu)
         {
             GreenSubMenu.SetActive(true);
         }
         else
         {
             GreenSubMenu.SetActive(false);
+        }
+
+        //question UI////
+        if (buttonUI.QuestionState == ButtonUI.QuestionPhase.questionOne)
+        {
+            QuestionOneText.SetActive(true);
+        }
+        else
+        {
+            QuestionOneText.SetActive(false);
+        }
+        if (buttonUI.QuestionState == ButtonUI.QuestionPhase.questionTwo)
+        {
+            QuestionTwoText.SetActive(true);
+        }
+        else
+        {
+            QuestionTwoText.SetActive(false);
+        }
+        if (buttonUI.QuestionState == ButtonUI.QuestionPhase.questionThree)
+        {
+            QuestionThreeText.SetActive(true);
+        }
+        else
+        {
+            QuestionThreeText.SetActive(false);
         }
         //question menu
         if (buttonUI.CurrentState == ButtonUI.UiState.QuestionMenu)
