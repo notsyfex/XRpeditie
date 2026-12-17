@@ -2,6 +2,8 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+
 
 public class uiManager : MonoBehaviour
 {
@@ -85,6 +87,7 @@ public class uiManager : MonoBehaviour
             QuestionThreeText.SetActive(false);
         }
         //question menu
+        /*
         if (buttonUI.CurrentState == ButtonUI.UiState.QuestionMenu)
         {
             for (int i = 0; i < QuestionMenuChildren.Length; i++)
@@ -100,5 +103,6 @@ public class uiManager : MonoBehaviour
                 QuestionMenuChildren[i].color = new Color(1, 1, 1, 0.5f);
             }
         }
-    }
+    */
+        }
 }
