@@ -3,7 +3,12 @@ guid: 79726b0dc5b8d3d48a38a376d8471b1c
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: komodovaraan
+    second: {fileID: 2100000, guid: e44e88d616a029f4aaa22e0254b20ed3, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
