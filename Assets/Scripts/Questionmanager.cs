@@ -52,6 +52,9 @@ public class QuestionManager : MonoBehaviour
         [TextArea(2, 5)]
         public string questionText;
 
+        [Tooltip("Parent of everything that belongs to this question")]
+        public GameObject questionParent;
+
         public GameObject questionCanvas;
 
         [Header("Question UI")]
@@ -255,8 +258,9 @@ public class QuestionManager : MonoBehaviour
 
         Question question = questions[index];
 
-        if (question.questionCanvas != null)
-            question.questionCanvas.SetActive(true);
+        SetActive(question.questionParent, true);
+        SetActive(question.questionCanvas, true);
+        SetVisible(question.questionTextUI, true);
 
         // Empty the interaction text
         SetText(interactionTextUI, "");
@@ -273,8 +277,12 @@ public class QuestionManager : MonoBehaviour
 
         Question question = questions[currentQuestion];
 
-        if (question.answerUI != null)
-            question.answerUI.SetActive(true);
+        // Hide the question text, so it is not on screen twice
+        if (question.questionTextUI != question.answerQuestionTextUI)
+            SetVisible(question.questionTextUI, false);
+
+        SetActive(question.questionParent, true);
+        SetActive(question.answerUI, true);
 
         SetText(interactionTextUI, "");
         SetText(question.answerResultTextUI, "");
@@ -310,16 +318,26 @@ public class QuestionManager : MonoBehaviour
             textUI.text = text;
     }
 
-    // Hide every question Canvas and answer UI
+    private void SetVisible(TMP_Text textUI, bool visible)
+    {
+        if (textUI != null)
+            textUI.gameObject.SetActive(visible);
+    }
+
+    private void SetActive(GameObject target, bool active)
+    {
+        if (target != null)
+            target.SetActive(active);
+    }
+
+    // Turn off everything of every question
     private void HideAllCanvases()
     {
         foreach (Question question in questions)
         {
-            if (question.questionCanvas != null)
-                question.questionCanvas.SetActive(false);
-
-            if (question.answerUI != null)
-                question.answerUI.SetActive(false);
+            SetActive(question.questionCanvas, false);
+            SetActive(question.answerUI, false);
+            SetActive(question.questionParent, false);
         }
     }
 }
