@@ -258,6 +258,8 @@ public class QuestionManager : MonoBehaviour
         if (question.questionCanvas != null)
             question.questionCanvas.SetActive(true);
 
+        SetVisible(question.questionTextUI, true);
+
         // Empty the interaction text
         SetText(interactionTextUI, "");
 
@@ -272,6 +274,10 @@ public class QuestionManager : MonoBehaviour
         HideAllCanvases();
 
         Question question = questions[currentQuestion];
+
+        // Hide the question text, so it is not on screen twice
+        if (question.questionTextUI != question.answerQuestionTextUI)
+            SetVisible(question.questionTextUI, false);
 
         if (question.answerUI != null)
             question.answerUI.SetActive(true);
@@ -308,6 +314,12 @@ public class QuestionManager : MonoBehaviour
     {
         if (textUI != null)
             textUI.text = text;
+    }
+
+    private void SetVisible(TMP_Text textUI, bool visible)
+    {
+        if (textUI != null)
+            textUI.gameObject.SetActive(visible);
     }
 
     // Hide every question Canvas and answer UI
