@@ -88,21 +88,21 @@ public class ButtonUI : MonoBehaviour
         {
             //insert interactions question1
             Debug.Log("question 1");
-            _buttonInputManager.CurrentButtonDelay = InteractionDelay;
+            _buttonInputManager.CurrentButtonDelay = 2;
             _currentQuestionState = QuestionPhase.questionTwo;
         }
         else if (_currentQuestionState == QuestionPhase.questionTwo && _currentState == UiState.QuestionMenu)
         {
             //insert interactions question2
             Debug.Log("question 2");
-            _buttonInputManager.CurrentButtonDelay = InteractionDelay;
+            _buttonInputManager.CurrentButtonDelay = 2;
             _currentQuestionState = QuestionPhase.questionThree;
         }
         else if (_currentQuestionState == QuestionPhase.questionThree && _currentState == UiState.QuestionMenu)
         {
             //insert interactions question3
             Debug.Log("question 3");
-            _buttonInputManager.CurrentButtonDelay = InteractionDelay;
+            _buttonInputManager.CurrentButtonDelay = 2;
             _currentQuestionState = QuestionPhase.answerPhase;
         }
         //answerphase////////////////////////////////////////
@@ -110,7 +110,7 @@ public class ButtonUI : MonoBehaviour
         {
             //insert interactions answerphase
             Debug.Log("answer!");
-            _buttonInputManager.CurrentButtonDelay = InteractionDelay;
+            _buttonInputManager.CurrentButtonDelay = 2;
         }
         Debug.Log(_currentState);
     }
@@ -146,21 +146,21 @@ public class ButtonUI : MonoBehaviour
         {
             //insert interactions question1
             Debug.Log("question 1");
-            _buttonInputManager.CurrentButtonDelay = InteractionDelay;
+            _buttonInputManager.CurrentButtonDelay = 2;
             _currentQuestionState = QuestionPhase.questionTwo;
         }
         else if (_currentQuestionState == QuestionPhase.questionTwo && _currentState == UiState.QuestionMenu)
         {
             //insert interactions question2
             Debug.Log("question 2");
-            _buttonInputManager.CurrentButtonDelay = InteractionDelay;
+            _buttonInputManager.CurrentButtonDelay = 2;
             _currentQuestionState = QuestionPhase.questionThree;
         }
         else if (_currentQuestionState == QuestionPhase.questionThree && _currentState == UiState.QuestionMenu)
         {
             //insert interactions question3
             Debug.Log("question 3");
-            _buttonInputManager.CurrentButtonDelay = InteractionDelay;
+            _buttonInputManager.CurrentButtonDelay = 2;
             _currentQuestionState = QuestionPhase.answerPhase;
         }
         //answerphase////////////////////////////////////////
@@ -204,21 +204,21 @@ public class ButtonUI : MonoBehaviour
         {
             //insert interactions question1
             Debug.Log("question 1");
-            _buttonInputManager.CurrentButtonDelay = InteractionDelay;
+            _buttonInputManager.CurrentButtonDelay = 2;
             _currentQuestionState = QuestionPhase.questionTwo;
         }
         else if (_currentQuestionState == QuestionPhase.questionTwo && _currentState == UiState.QuestionMenu)
         {
             //insert interactions question2
             Debug.Log("question 2");
-            _buttonInputManager.CurrentButtonDelay = InteractionDelay;
+            _buttonInputManager.CurrentButtonDelay = 2;
             _currentQuestionState = QuestionPhase.questionThree;
         }
         else if (_currentQuestionState == QuestionPhase.questionThree && _currentState == UiState.QuestionMenu)
         {
             //insert interactions question3
             Debug.Log("question 3");
-            _buttonInputManager.CurrentButtonDelay = InteractionDelay;
+            _buttonInputManager.CurrentButtonDelay = 2;
             _currentQuestionState = QuestionPhase.answerPhase;
         }
         //answerphase////////////////////////////////////////

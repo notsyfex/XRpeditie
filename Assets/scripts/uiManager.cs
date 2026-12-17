@@ -9,6 +9,7 @@ public class uiManager : MonoBehaviour
 {
     public ButtonUI buttonUI;
     public GameObject RedMenu;
+    public GameObject QuestionButton;
     public GameObject BlueSubMenu;
     public GameObject YellowSubMenu;
     public GameObject GreenSubMenu;
@@ -32,6 +33,14 @@ public class uiManager : MonoBehaviour
         else
         {
             RedMenu.SetActive(false);
+        }
+        if (buttonUI.CurrentState == ButtonUI.UiState.RedMenu)
+        {
+            QuestionButton.SetActive(false);
+        }
+        else
+        {
+            QuestionButton.SetActive(true);
         }
 
         if (buttonUI.CurrentState == ButtonUI.UiState.RedMenu|| buttonUI.CurrentState == ButtonUI.UiState.QuestionMenu)
