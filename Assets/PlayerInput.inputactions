@@ -1,9 +1,9 @@
 {
     "version": 1,
-    "name": "NewInputSystem",
+    "name": "PlayerInput",
     "maps": [
         {
-            "name": "arduino Inputs",
+            "name": "PlayerInput",
             "id": "356d037e-42da-4598-8812-338c514678ea",
             "actions": [
                 {
@@ -57,8 +57,30 @@
                 },
                 {
                     "name": "",
+                    "id": "f9fcac14-2b07-4750-814d-da6a1a4e6849",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RedButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "3de78959-2b93-4d01-8e91-1af898f79330",
                     "path": "<ArduinoDevice>/button2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "BlueButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7be26db8-a43f-4d4a-b9f2-3ad27e8b4c1a",
+                    "path": "<Keyboard>/2",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -79,8 +101,30 @@
                 },
                 {
                     "name": "",
+                    "id": "876664f9-83d9-4f7c-9285-00541e5134e5",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "YellowButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "1134c7d7-6c8b-4261-900c-14c5e62ff57c",
                     "path": "<ArduinoDevice>/button4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "GreenButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1af632d3-9869-4a09-9ebe-3c1a4bbc778f",
+                    "path": "<Keyboard>/4",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
